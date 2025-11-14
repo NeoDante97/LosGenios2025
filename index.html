@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏫 Concurso Regional de Competencias Matemáticas y Comunicativas</title>
+<style>
+body{font-family:"Poppins",sans-serif;background:#eef3f9;margin:0;padding:0;color:#000;}
+header{display:flex;align-items:center;justify-content:center;background:#004aad;color:#fff;padding:10px 0;}
+header img{width:50px;margin-right:10px;}
+main{max-width:900px;margin:30px auto;background:#fff;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);padding:25px;position:relative;}
+h2{text-align:center;color:#004aad;}
+#conexionBtn{position:absolute;top:15px;right:20px;padding:10px 18px;border:none;border-radius:30px;font-size:15px;color:#fff;background:#dc3545;cursor:default;}
+#conexionBtn.conectado{background:#28a745;}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;margin-top:40px;margin-bottom:20px;}
+input,select,button{padding:10px;border:1px solid #ccc;border-radius:8px;font-size:14px;}
+input.correcto{border-color:#28a745;}input.error{border-color:#dc3545;}
+button{background:#004aad;color:#fff;cursor:pointer;}button:hover{background:#0066ff;}
+#contadorContainer{position:fixed;top:50%;right:40px;transform:translateY(-50%);text-align:center;z-index:999;}
+#contadorCircle{width:120px;height:120px;border-radius:50%;border:8px solid #004aad;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#004aad;background:#f9fbfd;}
+#contadorTexto{margin-top:8px;font-size:14px;font-weight:600;color:#004aad;}
+#barraProgresoContainer{position:fixed;top:0;left:0;width:100%;background:#fff;padding:10px 20px;z-index:3000;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,0.15);}
+#barraTexto{font-weight:700;margin-bottom:8px;color:#004aad;text-align:center;}
+#barraProgreso{width:100%;height:12px;background:#ddd;border-radius:8px;overflow:hidden;}
+#barraInterna{height:100%;width:0%;background:linear-gradient(90deg,#007bff,#00c3ff);transition:width .3s;}
+#mensajeFijo{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:25px 50px;border-radius:12px;box-shadow:0 6px 30px rgba(0,0,0,0.25);font-size:20px;font-weight:700;display:none;z-index:4000;}
+#buscarZona{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;}
+#resultadoFiltro{margin-top:10px;padding:10px 20px;font-size:16px;font-weight:700;border-radius:10px;text-align:center;display:inline-block;background:#e8f1ff;color:#004aad;border:2px solid #004aad;}
+.resultadoTodo{background:#e8ffe8 !important;border-color:#28a745 !important;color:#1e7e34 !important;}
+.resultadoFiltrado{background:#e8f1ff !important;border-color:#004aad !important;color:#004aad !important;}
+table{width:100%;border-collapse:collapse;margin-top:12px;}
+th,td{border:1px solid #ccc;padding:6px;text-align:center;}
+th{background:#004aad;color:#fff;}
+tbody tr:nth-child(even){background:#f9fbfd;}
+</style>
+</head>
+<body>
+<div id="barraProgresoContainer">
+  <div id="barraTexto">Verificando conexión...</div>
+  <div id="barraProgreso"><div id="barraInterna"></div></div>
+</div>
+<div id="mensajeFijo"></div>
+
+<header>
+  <img src="Logo1.png" alt="Logo">
+  <h1>CONCURSO REGIONAL DE COMPETENCIAS MATEMÁTICAS Y COMUNICATIVAS</h1>
+</header>
+
+<main>
+    <button id="conexionBtn">Conectando...</button>
+  <h2>📋 FORMULARIO DE REGISTRO</h2>
+
+  <form id="registroForm">
+    <input type="text" id="dni" placeholder="DNI" maxlength="8" required>
+    <input type="text" id="nombres" placeholder="Nombres" required>
+    <input type="text" id="apellidos" placeholder="Apellidos" required>
+    <input type="text" id="grado" placeholder="Grado" required>
+    <input type="text" id="seccion" placeholder="Sección">
+    <select id="nivel" required>
+      <option value="">Nivel...</option>
+      <option value="Primaria">Primaria</option>
+      <option value="Secundaria">Secundaria</option>
+    </select>
+    <select id="colegio" required>
+      <option value="">Selecciona Colegio...</option>
+      <option value="I.E. PARQUE INDUSTRIAL">I.E. PARQUE INDUSTRIAL</option>
+      <option value="I.E. CESAR VALLEJO">I.E. CESAR VALLEJO</option>
+      <option value="I.E. SAN ANTONIO DE ABAD QUISTO CENTRAL">I.E. SAN ANTONIO DE ABAD QUISTO CENTRAL</option>
+      <option value="I.E. JOSÉ MARÍA ARGUEDAS">I.E. JOSÉ MARÍA ARGUEDAS</option>
+      <option value="I.E. N° 38990-A MARAVILLA">I.E. N° 38990-A MARAVILLA</option>
+      <option value="I.E. N° 501345 CATARATA">I.E. N° 501345 CATARATA</option>
+      <option value="I.E. BARTOLOMÉ HERRERA">I.E. BARTOLOMÉ HERRERA</option>
+      <option value="I.E. SIMÓN BOLÍVAR">I.E. SIMÓN BOLÍVAR</option>
+      <option value="I.E. N° 38968 QUISTO CENTRAL">I.E. N° 38968 QUISTO CENTRAL</option>
+      <option value="I.E. N° 38709 TERESA">I.E. N° 38709 TERESA</option>
+      <option value="I.E. NATIVIDAD">I.E. NATIVIDAD</option>
+      <option value="I.E. N° 38990-B SANKIROSHI">I.E. N° 38990-B SANKIROSHI</option>
+      <option value="I.E. N° 38824 TARANCATO">I.E. N° 38824 TARANCATO</option>
+      <option value="I.E. N° 38776 OTARI SAN MARTÍN">I.E. N° 38776 OTARI SAN MARTÍN</option>
+      <option value="I.E. LA VERDAD">I.E. LA VERDAD</option>
+      <option value="I.E. LA VICTORIA">I.E. LA VICTORIA</option>
+      <option value="I.E.P. MARÍA MONTESSORI">I.E.P MARÍA MONTESSORI</option>
+      <option value="I.E.P. FEDERICO VILLARREAL">I.E. FEDERICO VILLARREAL</option>
+      <option value="I.E.P. TÚPAC AMARU II">I.E.P. TÚPAC AMARU II</option>
+      <option value="I.E.P. ALBERT EINSTEIN">I.E.P. ALBERT EINSTEIN</option>
+      <option value="Otro">Otro...</option>
+    </select>
+    <input type="text" id="colegioOtro" placeholder="Especificar Colegio" style="display:none;">
+    <select id="tipo_colegio" required>
+      <option value="">Tipo Colegio...</option>
+      <option value="Público">Público</option>
+      <option value="Privado">Privado</option>
+    </select>
+    <button type="submit" id="btnRegistrar" disabled>✅ REGISTRAR</button>
+  </form>
+
+  <div id="buscarZona">
+    <input id="buscarColegio" placeholder="Buscar Colegio...">
+    <select id="buscarTipo">
+      <option value="">Tipo...</option>
+      <option value="Público">Público</option>
+      <option value="Privado">Privado</option>
+    </select>
+    <input id="buscarGrado" placeholder="Grado...">
+    <input id="buscarSeccion" placeholder="Sección...">
+    <select id="buscarNivel">
+      <option value="">Nivel...</option>
+      <option value="Primaria">Primaria</option>
+      <option value="Secundaria">Secundaria</option>
+    </select>
+    <button id="buscarBtn">🔍 Buscar</button>
+    <button id="limpiarFiltros">🧹 Limpiar</button>
+    <button id="btnImprimir">🖨️ Imprimir</button>
+    <button id="btnExcelOrdenado">⬇️ Exportar Excel Ordenado</button>
+  </div>
+
+  <div id="resultadoFiltro" class="resultadoTodo">MOSTRANDO TODOS LOS REGISTROS (0)</div>
+
+  <table id="tabla-registros">
+    <thead>
+      <tr>
+        <th>#</th><th>DNI</th><th>Nombres</th><th>Apellidos</th><th>Grado</th><th>Sección</th><th>Nivel</th><th>Tipo Colegio</th><th>Colegio</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</main>
+
+<div id="contadorContainer">
+  <div id="contadorCircle">0</div>
+  <div id="contadorTexto">Estudiantes Registrados</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxnKDaZpiyot5y1A7n4mbX5e_ly2lpNYJpqWgeSa0qgslU1zc9FMHgS-uwBn8-1btYZYg/exec";
+
+let registros = [];
+let registrosFiltrados = [];
+let modoFiltrado = false;
+
+const barraInterna = document.getElementById("barraInterna");
+const barraTexto = document.getElementById("barraTexto");
+const conexionBtn = document.getElementById("conexionBtn");
+const mensajeFijo = document.getElementById("mensajeFijo");
+const resultadoFiltro = document.getElementById("resultadoFiltro");
+const contadorCircle = document.getElementById("contadorCircle");
+const btnRegistrar = document.getElementById("btnRegistrar");
+const dniInput = document.getElementById("dni");
+
+function mostrarMensajeFijo(txt,color="#004aad"){
+  mensajeFijo.style.display="block";
+  mensajeFijo.style.color=color;
+  mensajeFijo.textContent=txt;
+}
+function ocultarMensajeFijo(){mensajeFijo.style.display="none";}
+function limpiarDniValor(dni){return (dni || "").toString().replace(/'/g,"").trim();}
+
+/* Conexión */
+async function verificarConexion(){
+  try{
+    const r = await fetch(SCRIPT_URL+"?r="+Date.now(),{method:"GET",cache:"no-store"});
+    if(r.ok){
+      conexionBtn.textContent="Conectado";
+      conexionBtn.classList.add("conectado");
+      barraTexto.textContent="Conexión establecida";
+      barraInterna.style.width="100%";
+      barraInterna.style.background="#28a745";
+      setTimeout(()=>{barraInterna.style.width="0%";barraTexto.textContent="Listo para registrar";},1500);
+    }else throw new Error();
+  }catch(e){
+    conexionBtn.textContent="Sin conexión";
+    conexionBtn.classList.remove("conectado");
+    barraTexto.textContent="SIN CONEXIÓN";
+    barraInterna.style.width="100%";
+    barraInterna.style.background="#dc3545";
+  }
+}
+verificarConexion();
+setInterval(verificarConexion,10000);
+
+/* Tabla */
+function renderTabla(data){
+  const tbody = document.querySelector("#tabla-registros tbody");
+  tbody.innerHTML="";
+  if(!data.length){
+    tbody.innerHTML="<tr><td colspan='9'>No hay registros</td></tr>";
+    return;
+  }
+  data.forEach((f,i)=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td>${i+1}</td>
+      <td>${f.dni||""}</td>
+      <td>${f.nombres||""}</td>
+      <td>${f.apellidos||""}</td>
+      <td>${f.grado||""}</td>
+      <td>${f.seccion||""}</td>
+      <td>${f.nivel||""}</td>
+      <td>${f.tipo_colegio||""}</td>
+      <td>${f.colegio||""}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function mostrarCantidadFiltrados(){
+  if(modoFiltrado){
+    resultadoFiltro.textContent=`MOSTRANDO ${registrosFiltrados.length} RESULTADOS FILTRADOS`;
+    resultadoFiltro.classList.add("resultadoFiltrado");
+    resultadoFiltro.classList.remove("resultadoTodo");
+  }else{
+    resultadoFiltro.textContent=`MOSTRANDO TODOS LOS REGISTROS (${registros.length})`;
+    resultadoFiltro.classList.add("resultadoTodo");
+    resultadoFiltro.classList.remove("resultadoFiltrado");
+  }
+}
+
+/* Cargar registros */
+async function pollTotals(){
+  try{
+    const r = await fetch(SCRIPT_URL+"?r="+Date.now(),{method:"GET",cache:"no-store"});
+    const data = await r.json();
+    registros = Array.isArray(data)?data:(data?[data]:[]);
+    contadorCircle.textContent = registros.length;
+    if(!modoFiltrado){renderTabla(registros);}
+    mostrarCantidadFiltrados();
+  }catch(e){console.log("Error pollTotals",e);}
+}
+pollTotals();
+setInterval(pollTotals,5000);
+
+/* Colegio otro */
+document.getElementById("colegio").addEventListener("change",()=>{
+  const otro=document.getElementById("colegioOtro");
+  if(colegio.value==="Otro"){otro.style.display="block";otro.required=true;}
+  else{otro.style.display="none";otro.required=false;}
+});
+
+/* DNI en vivo */
+dniInput.addEventListener("input",function(){
+  const valor=this.value.trim();
+  if(valor.length===8){
+    const existe=registros.some(r=>limpiarDniValor(r.dni)===valor);
+    if(existe){
+      this.classList.add("error");this.classList.remove("correcto");
+      btnRegistrar.disabled=true;
+      mostrarMensajeFijo("❌ DNI YA REGISTRADO","#dc3545");
+    }else{
+      this.classList.remove("error");this.classList.add("correcto");
+      btnRegistrar.disabled=false;
+      mostrarMensajeFijo("✔️ DNI VÁLIDO","#28a745");
+      setTimeout(ocultarMensajeFijo,1000);
+    }
+  }else{
+    this.classList.remove("error","correcto");
+    btnRegistrar.disabled=true;
+  }
+});
+
+/* Filtros */
+document.getElementById("buscarBtn").addEventListener("click",e=>{
+  e.preventDefault();
+  const colegio = document.getElementById("buscarColegio").value.toLowerCase().trim();
+  const tipo = document.getElementById("buscarTipo").value.toLowerCase().trim();
+  const grado = document.getElementById("buscarGrado").value.toLowerCase().trim();
+  const seccion = document.getElementById("buscarSeccion").value.toLowerCase().trim();
+  const nivel = document.getElementById("buscarNivel").value.toLowerCase().trim();
+
+  registrosFiltrados = registros.filter(r=>{
+    const c = (r.colegio||"").toString().toLowerCase().trim();
+    const t = (r.tipo_colegio||"").toString().toLowerCase().trim();
+    const g = (r.grado||"").toString().toLowerCase().trim();
+    const s = (r.seccion||"").toString().toLowerCase().trim();
+    const n = (r.nivel||"").toString().toLowerCase().trim();
+    return (!colegio||c.includes(colegio)) &&
+           (!tipo||t.includes(tipo)) &&
+           (!grado||g.includes(grado)) &&
+           (!seccion||s.includes(seccion)) &&
+           (!nivel||n.includes(nivel));
+  });
+
+  modoFiltrado=true;
+  renderTabla(registrosFiltrados);
+  mostrarCantidadFiltrados();
+});
+
+document.getElementById("limpiarFiltros").addEventListener("click",e=>{
+  e.preventDefault();
+  document.querySelectorAll("#buscarZona input,#buscarZona select").forEach(el=>el.value="");
+  modoFiltrado=false;
+  registrosFiltrados=[];
+  renderTabla(registros);
+  mostrarCantidadFiltrados();
+});
+
+/* Registro */
+document.getElementById("registroForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const dniVal=dniInput.value.trim();
+  const existe=registros.some(r=>limpiarDniValor(r.dni)===dniVal);
+  if(existe){
+    mostrarMensajeFijo("❌ DNI YA REGISTRADO","#dc3545");
+    dniInput.classList.add("error");
+    btnRegistrar.disabled=true;
+    return;
+  }
+  const colegioSel=document.getElementById("colegio");
+  const colegioOtro=document.getElementById("colegioOtro");
+  const colegioVal=colegioSel.value==="Otro"?colegioOtro.value.trim():colegioSel.value;
+
+  const payload={
+    dni:"'"+dniVal,
+    nombres:document.getElementById("nombres").value.trim(),
+    apellidos:document.getElementById("apellidos").value.trim(),
+    grado:document.getElementById("grado").value.trim(),
+    seccion:document.getElementById("seccion").value.trim(),
+    nivel:document.getElementById("nivel").value,
+    colegio:colegioVal,
+    tipo_colegio:document.getElementById("tipo_colegio").value
+  };
+
+  try{
+    mostrarMensajeFijo("Verificando DNI...","#007bff");
+    await new Promise(r=>setTimeout(r,400));
+    mostrarMensajeFijo("REGISTRANDO...","#ff9800");
+    const resp=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(payload)});
+    if(resp.ok){
+      mostrarMensajeFijo("REGISTRO REALIZADO ✅","#28a745");
+      await pollTotals();
+      e.target.reset();
+      btnRegistrar.disabled=true;
+      dniInput.classList.remove("correcto","error");
+      setTimeout(ocultarMensajeFijo,1500);
+    }else{
+      mostrarMensajeFijo("❌ ERROR EN REGISTRO","#dc3545");
+      setTimeout(ocultarMensajeFijo,2000);
+    }
+  }catch(err){
+    mostrarMensajeFijo("⚠️ FALLO DE CONEXIÓN","#dc3545");
+    setTimeout(ocultarMensajeFijo,2000);
+  }
+});
+
+/* Imprimir */
+document.getElementById("btnImprimir").addEventListener("click",()=>{
+  const tablaHTML = document.getElementById("tabla-registros").outerHTML;
+  const w = window.open("","","width=900,height=650");
+  w.document.write(`
+  <html>
+  <head>
+    <title>Imprimir</title>
+    <style>
+      body{font-family:Arial;margin:20px;}
+      header{display:flex;align-items:center;justify-content:space-between;}
+      header img{width:80px;}
+      h1{text-align:center;margin:0;color:#004aad;font-size:20px;}
+      table{width:100%;border-collapse:collapse;margin-top:12px;}
+      th,td{border:1px solid #ccc;padding:6px;text-align:center;}
+      th{background:#004aad;color:#fff;}
+      tr:nth-child(even){background:#f4f8ff;}
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="Logo1.png" style="width:90px">
+      <h1>CONCURSO REGIONAL DE COMPETENCIAS MATEMÁTICA Y COMUNICATIVAS LOS GENIOS DEL VRAEM II</h1>
+      <img src="Logo2.png" style="width:150px">
+    </header>
+    <br>
+    ${tablaHTML}
+    <script>window.print();<\/script>
+  </body>
+  </html>`);
+  w.document.close();
+});
+
+/* Excel ordenado y duplicados */
+document.getElementById("btnExcelOrdenado").addEventListener("click",()=>{
+  let datos = modoFiltrado ? registrosFiltrados : registros;
+  datos = [...datos].sort((a,b)=>parseInt(a.grado||0)-parseInt(b.grado||0));
+
+  const mapa={};
+  datos.forEach(r=>{
+    const dni=limpiarDniValor(r.dni);
+    if(!mapa[dni]) mapa[dni]=[];
+    mapa[dni].push(r);
+  });
+
+  let grupo=1;
+  datos = datos.map(r=>{
+    const dni=limpiarDniValor(r.dni);
+    if(mapa[dni].length>1){
+      r._grupo="DUPLICADO #"+grupo;
+    }else{
+      r._grupo="";
+    }
+    if(mapa[dni].length>1) grupo++;
+    return r;
+  });
+
+  const exportData = datos.map(r=>({
+    DNI:limpiarDniValor(r.dni),
+    Nombres:r.nombres||"",
+    Apellidos:r.apellidos||"",
+    Grado:r.grado||"",
+    Seccion:r.seccion||"",
+    Nivel:r.nivel||"",
+    Tipo_Colegio:r.tipo_colegio||"",
+    Colegio:r.colegio||"",
+    Leyenda_Duplicado:r._grupo||""
+  }));
+
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(exportData);
+  XLSX.utils.book_append_sheet(wb, ws, "Registros");
+  XLSX.writeFile(wb, "Registros_Ordenados.xlsx");
+});
+</script>
+</body>
+</html>
